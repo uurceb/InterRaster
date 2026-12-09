@@ -25,7 +25,7 @@ image.Save("sonuc.png");   // uzantıya göre encoder seçilir
 ```mermaid
 flowchart LR
     subgraph IO["📂 Giriş / Çıkış"]
-        F[(Dosya / Stream / byte[])]
+        F[("Dosya / Stream / byte[]")]
     end
 
     subgraph Formats["🧩 Formats"]
