@@ -3,8 +3,7 @@
 [![CI](https://github.com/uurceb/InterRaster/actions/workflows/ci.yml/badge.svg)](https://github.com/uurceb/InterRaster/actions/workflows/ci.yml)
 [![NuGet](https://img.shields.io/nuget/v/InterRaster.svg)](https://www.nuget.org/packages/InterRaster)
 
-[SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp)'in API tasarımı incelenerek **sıfırdan** yazılmış,
-**bağımlılıksız** (yalnızca BCL; **.NET 8** ve **.NET 10** hedefler) bir .NET görüntü işleme kütüphanesi.
+**Sıfırdan** yazılmış, **bağımlılıksız** (yalnızca BCL; **.NET 8** ve **.NET 10** hedefler) bir .NET görüntü işleme kütüphanesi.
 
 ```csharp
 using InterRaster;
@@ -54,15 +53,15 @@ flowchart LR
     IMG --> ENC --> F
 ```
 
-| ImageSharp kavramı | Bu projedeki karşılığı |
+| Kavram | Açıklama |
 |---|---|
-| `Image`, `Image<TPixel>` | ✅ aynı isimlerle |
-| `IPixel<T>` + `Rgba32`, `L8`… | ✅ C# *static abstract* üyeler ile (`TPixel.FromVector4(v)`) |
-| `image.Mutate(x => …)` / `Clone(x => …)` | ✅ akıcı (fluent) API |
-| `Configuration` + `ImageFormatManager` | ✅ format modülleri ile genişletilebilir |
-| `ProcessPixelRows`, `PixelAccessor<T>` | ✅ |
-| `Image.Identify` / `DetectFormat` | ✅ yalnızca başlığı okur |
-| `ImageFrameCollection` (çok kareli) | ✅ GIF animasyon, çok sayfalı TIFF |
+| 🖼️ `Image`, `Image<TPixel>` | piksel tipinden bağımsız / tipli görüntü |
+| 🎨 `IPixel<T>` + `Rgba32`, `L8`… | C# *static abstract* üyeler ile (`TPixel.FromVector4(v)`) |
+| ⚙️ `image.Mutate(x => …)` / `Clone(x => …)` | akıcı (fluent) işleme API'si |
+| 🧩 `Configuration` + `ImageFormatManager` | format modülleri ile genişletilebilir |
+| 🧮 `ProcessPixelRows`, `PixelAccessor<T>` | satır satır doğrudan piksel erişimi |
+| 🔍 `Image.Identify` / `DetectFormat` | yalnızca başlığı okur |
+| 🎞️ `ImageFrameCollection` | çok kareli: GIF animasyon, çok sayfalı TIFF |
 
 ---
 
@@ -79,7 +78,7 @@ flowchart LR
 | 🟨 **QOI** | ✅ | ✅ | tam spesifikasyon |
 | ⬛ **PBM/PGM/PPM** | ✅ | ✅ | P1–P6, ASCII + binary, 16 bit |
 
-> ❌ Yok: WebP, AVIF, HEIC, ICC renk profili dönüşümü, metin/şekil çizimi (ImageSharp.Drawing ayrı bir paket).
+> ❌ Yok: WebP, AVIF, HEIC, ICC renk profili dönüşümü, metin/şekil çizimi.
 
 ---
 
@@ -287,10 +286,8 @@ Test görsellerini yeniden üretmek için: `python3 tools/make_fixtures.py tests
 
 ---
 
-## ⚖️ Not
+## ⚖️ Lisans
 
-📜 Lisans: **MIT** — bkz. [LICENSE](LICENSE).
+📜 **MIT** — bkz. [LICENSE](LICENSE).
 
-
-Bu proje ImageSharp'ın **kaynak kodunu kopyalamaz**; yalnızca halka açık API tasarımını örnek alır.
 Codec'ler ilgili format spesifikasyonlarından (PNG, JFIF/ITU T.81, GIF89a, TIFF 6.0, QOI…) bağımsız olarak yazılmıştır.
