@@ -1,7 +1,7 @@
 # ImageSharpClone
 
 [SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp)'in API tasarımı incelenerek **sıfırdan** yazılmış,
-**bağımlılıksız** (yalnızca .NET 8 BCL) bir .NET görüntü işleme kütüphanesi.
+**bağımlılıksız** (yalnızca BCL; **.NET 8** ve **.NET 10** hedefler) bir .NET görüntü işleme kütüphanesi.
 
 ```csharp
 using ImageSharpClone;
@@ -173,7 +173,7 @@ Daha fazlası: [`samples/ImageSharpClone.Sample/Program.cs`](samples/ImageSharpC
 — tüm formatlara kaydeder ve 30 efektlik bir galeri üretir:
 
 ```bash
-dotnet run -c Release --project samples/ImageSharpClone.Sample -- [girdi-resmi] [cikti-klasoru]
+dotnet run -c Release -f net10.0 --project samples/ImageSharpClone.Sample -- [girdi-resmi] [cikti-klasoru]
 ```
 
 ---
@@ -192,10 +192,10 @@ flowchart LR
 
 ```bash
 cd samples/TiffPdfConverter
-dotnet run -- tiff2pdf scan.tif scan.pdf              # kayıpsız (Flate)
-dotnet run -- tiff2pdf photo.tif photo.pdf --jpeg 85  # JPEG ile küçük dosya
-dotnet run -- pdf2tiff scan.pdf scan.tif --compression lzw
-dotnet run                                            # demo: TIFF → PDF → TIFF, birebir kontrol
+dotnet run -f net10.0 -- tiff2pdf scan.tif scan.pdf             # kayıpsız (Flate)
+dotnet run -f net10.0 -- tiff2pdf photo.tif photo.pdf --jpeg 85 # JPEG ile küçük dosya
+dotnet run -f net10.0 -- pdf2tiff scan.pdf scan.tif --compression lzw
+dotnet run -f net10.0                                    # demo: TIFF → PDF → TIFF, birebir kontrol
 ```
 
 | ✍️ TIFF → PDF | 🔍 PDF → TIFF |
@@ -243,7 +243,8 @@ flowchart LR
 ```
 
 ```bash
-dotnet test        # 145 test
+dotnet test        # 145 test × 2 (net8.0 + net10.0)
+# -f net8.0 / -f net10.0 ile tek hedef seçilebilir
 ```
 
 Test görsellerini yeniden üretmek için: `python3 tools/make_fixtures.py tests/ImageSharpClone.Tests/Fixtures`
