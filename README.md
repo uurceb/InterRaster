@@ -1,1 +1,217 @@
-# imageSharpClone
+# ImageSharpClone
+
+[SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp)'in API tasarımı incelenerek **sıfırdan** yazılmış,
+**bağımlılıksız** (yalnızca .NET 8 BCL) bir .NET görüntü işleme kütüphanesi.
+
+```csharp
+using ImageSharpClone;
+using ImageSharpClone.Processing;
+
+using Image image = Image.Load("foto.jpg");
+image.Mutate(x => x
+    .AutoOrient()
+    .Resize(new ResizeOptions { Size = new Size(800, 600), Mode = ResizeMode.Max })
+    .Sepia()
+    .Vignette());
+image.Save("sonuc.png");   // uzantıya göre encoder seçilir
+```
+
+---
+
+## 🗺️ Mimari
+
+```mermaid
+flowchart LR
+    subgraph IO["📂 Giriş / Çıkış"]
+        F[(Dosya / Stream / byte[])]
+    end
+
+    subgraph Formats["🧩 Formats"]
+        D{{Detector<br/>magic bytes}}
+        DEC[IImageDecoder]
+        ENC[IImageEncoder]
+    end
+
+    subgraph Core["🖼️ Çekirdek"]
+        IMG["Image&lt;TPixel&gt;"]
+        FR["ImageFrameCollection<br/>(animasyon karesi)"]
+        BUF["Buffer2D&lt;TPixel&gt;"]
+        META[ImageMetadata]
+    end
+
+    subgraph Proc["⚙️ Processing"]
+        CTX["IImageProcessingContext<br/>Mutate / Clone"]
+        P[IImageProcessor]
+    end
+
+    F --> D --> DEC --> IMG
+    IMG --> FR --> BUF
+    IMG --> META
+    IMG -- "Mutate(x => ...)" --> CTX --> P --> IMG
+    IMG --> ENC --> F
+```
+
+| ImageSharp kavramı | Bu projedeki karşılığı |
+|---|---|
+| `Image`, `Image<TPixel>` | ✅ aynı isimlerle |
+| `IPixel<T>` + `Rgba32`, `L8`… | ✅ C# *static abstract* üyeler ile (`TPixel.FromVector4(v)`) |
+| `image.Mutate(x => …)` / `Clone(x => …)` | ✅ akıcı (fluent) API |
+| `Configuration` + `ImageFormatManager` | ✅ format modülleri ile genişletilebilir |
+| `ProcessPixelRows`, `PixelAccessor<T>` | ✅ |
+| `Image.Identify` / `DetectFormat` | ✅ yalnızca başlığı okur |
+| `ImageFrameCollection` (çok kareli) | ✅ GIF animasyon, çok sayfalı TIFF |
+
+---
+
+## 🧩 Formatlar
+
+| Format | Okuma | Yazma | Desteklenenler |
+|---|:-:|:-:|---|
+| 🟩 **PNG** | ✅ | ✅ | tüm renk tipleri, 1–16 bit, Adam7 interlace, tRNS, pHYs, tEXt, adaptif filtre, palet |
+| 🟧 **JPEG** | ✅ | ✅ | baseline + **progressive**, 4:4:4 / 4:2:2 / 4:2:0, gri, CMYK/YCCK, restart marker, EXIF orientation, kalite tahmini |
+| 🟪 **GIF** | ✅ | ✅ | **animasyon** (disposal, gecikme, döngü), LZW, interlace, şeffaflık |
+| 🟦 **TIFF** | ✅ | ✅ | sıkıştırmasız / **LZW** / Deflate / PackBits, predictor, strip + **tile**, planar, palet, CMYK, 1–16 bit + float, **çok sayfa** |
+| ⬜ **BMP** | ✅ | ✅ | 1/2/4/8 bit palet, 16/24/32 bit, bitfields, RLE4/RLE8, OS/2 |
+| 🟥 **TGA** | ✅ | ✅ | renk haritalı / true-color / gri, RLE |
+| 🟨 **QOI** | ✅ | ✅ | tam spesifikasyon |
+| ⬛ **PBM/PGM/PPM** | ✅ | ✅ | P1–P6, ASCII + binary, 16 bit |
+
+> ❌ Yok: WebP, AVIF, HEIC, ICC renk profili dönüşümü, metin/şekil çizimi (ImageSharp.Drawing ayrı bir paket).
+
+---
+
+## ⚙️ İşlemciler (`Mutate` / `Clone`)
+
+```mermaid
+mindmap
+  root((Processing))
+    Dönüşüm
+      Resize · 7 mod · 13 kernel
+      Crop · Pad
+      Rotate · Flip · Skew
+      AutoOrient · Transform(Matrix3x2)
+    Renk filtreleri
+      Grayscale · Sepia
+      Brightness · Contrast
+      Saturate · Hue · Invert
+      Opacity · Lightness · BlackWhite
+      Filter(ColorMatrix)
+    Konvolüsyon
+      GaussianBlur · BoxBlur · MedianBlur
+      GaussianSharpen
+      DetectEdges · 8 kernel
+      Convolve(özel kernel)
+    Efektler
+      Pixelate · OilPaint
+      Vignette · Glow
+      HistogramEqualization
+    İkili / Kuantizasyon
+      BinaryThreshold · BinaryDither
+      Quantize · Octree / Palet
+      Floyd–Steinberg · Atkinson · Bayer
+    Kompozisyon
+      DrawImage · blend modları
+      Fill · BackgroundColor
+```
+
+🎯 Çoğu işlemci bir **bölge** alabilir: `x.GaussianBlur(5, new Rectangle(0, 0, 100, 100))`
+🧵 Satır bazlı işlemler `Parallel.For` ile çalışır (`Configuration.MaxDegreeOfParallelism`).
+🎞️ Tüm işlemler **her kareye** uygulanır (animasyonlu GIF'i yeniden boyutlandırmak tek satır).
+
+### Resize modları
+
+| Mod | 🖼️ 200×100 → 100×100 | Davranış |
+|---|---|---|
+| `Crop` *(varsayılan)* | 100×100 | doldurur, taşanı kırpar |
+| `Pad` | 100×100 | sığdırır, kenarları `PadColor` ile doldurur |
+| `BoxPad` | 100×100 | Pad gibi ama **büyütmez** |
+| `Max` | 100×50 | kutunun içine sığdırır |
+| `Min` | — | asla büyütmez |
+| `Stretch` | 100×100 | oranı yok sayar |
+| `Manual` | — | `TargetRectangle` ile |
+
+---
+
+## 🚀 Örnekler
+
+```csharp
+// 📏 Küçük resim (thumbnail) – oran korunur
+using var img = Image.Load<Rgba32>("girdi.png");
+img.Mutate(x => x.Resize(300, 0));
+img.SaveAsJpeg("thumb.jpg", new JpegEncoder { Quality = 80 });
+
+// 🎞️ Animasyonlu GIF oluşturma
+using var anim = new Image<Rgba32>(100, 100, Color.Red.ToPixel<Rgba32>());
+var frame = anim.Frames.CreateFrame(Color.Blue.ToPixel<Rgba32>());
+frame.Metadata.GetGifMetadata().FrameDelay = 50; // 1/100 sn
+anim.SaveAsGif("anim.gif");
+
+// 🔍 Sadece başlık bilgisi (pikselleri çözmeden)
+ImageInfo info = Image.Identify("buyuk.tif");
+Console.WriteLine($"{info.Format?.Name} {info.Width}x{info.Height}, {info.FrameCount} sayfa");
+
+// 🧮 Piksellere doğrudan erişim
+img.ProcessPixelRows(acc =>
+{
+    for (int y = 0; y < acc.Height; y++)
+        foreach (ref Rgba32 p in acc.GetRowSpan(y))
+            p.A = 255;
+});
+
+// 🎨 Özel renk matrisi
+img.Mutate(x => x.Filter(KnownFilterMatrices.CreateHueFilter(90) * KnownFilterMatrices.CreateContrastFilter(1.2f)));
+
+// 🗂️ Çok sayfalı TIFF, LZW
+img.SaveAsTiff("cikti.tif", new TiffEncoder { Compression = TiffCompression.Lzw });
+```
+
+Daha fazlası: [`samples/ImageSharpClone.Sample/Program.cs`](samples/ImageSharpClone.Sample/Program.cs)
+— tüm formatlara kaydeder ve 30 efektlik bir galeri üretir:
+
+```bash
+dotnet run -c Release --project samples/ImageSharpClone.Sample -- [girdi-resmi] [cikti-klasoru]
+```
+
+---
+
+## 📁 Proje yapısı
+
+```
+src/ImageSharpClone/
+├── Image.cs, Image.Load.cs, ImageFrame*.cs   🖼️ çekirdek tipler
+├── Color.cs, Configuration.cs                 🎨 ⚙️
+├── PixelFormats/                              Rgba32, Bgra32, Argb32, Rgb24, Bgr24,
+│                                              L8, L16, La16, Rgba64, Rgb48, RgbaVector
+├── Memory/Buffer2D.cs                         satır-öncelikli piksel tamponu
+├── Metadata/                                  çözünürlük, EXIF yönü, format metaverisi
+├── Formats/{Png,Jpeg,Gif,Tiff,Bmp,Tga,Qoi,Pbm}/
+└── Processing/{Transforms,Filters,Convolution,Effects,Quantization,Drawing}/
+tests/ImageSharpClone.Tests/                   134 xUnit testi + referans görseller
+samples/ImageSharpClone.Sample/                demo konsol uygulaması
+tools/make_fixtures.py                         Pillow ile test görselleri üretir
+```
+
+---
+
+## ✅ Doğrulama
+
+```mermaid
+flowchart LR
+    PIL["🐍 Pillow / ImageMagick<br/>(referans)"] -- "fixture dosyaları<br/>+ ham RGBA" --> DEC["Bizim decoder"]
+    DEC -- "piksel piksel karşılaştır" --> OK1["✅ kayıpsız: fark = 0<br/>✅ JPEG: ort. fark ≤ 3"]
+    ENC["Bizim encoder"] -- "çıktı" --> PIL2["🐍 Pillow okur"]
+    ENC -- "round-trip" --> DEC2["Bizim decoder"] --> OK2["✅ kayıpsız: birebir<br/>✅ JPEG: PSNR ≥ 32 dB"]
+```
+
+```bash
+dotnet test        # 134 test
+```
+
+Test görsellerini yeniden üretmek için: `python3 tools/make_fixtures.py tests/ImageSharpClone.Tests/Fixtures`
+
+---
+
+## ⚖️ Not
+
+Bu proje ImageSharp'ın **kaynak kodunu kopyalamaz**; yalnızca halka açık API tasarımını örnek alır.
+Codec'ler ilgili format spesifikasyonlarından (PNG, JFIF/ITU T.81, GIF89a, TIFF 6.0, QOI…) bağımsız olarak yazılmıştır.
