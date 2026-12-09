@@ -212,6 +212,23 @@ farklı boyutlu sayfalar → sayfa başına ayrı TIFF.
 
 ---
 
+## 📦 NuGet
+
+```bash
+dotnet add package InterRaster          # net8.0 + net10.0, bağımlılık yok
+```
+
+```bash
+dotnet pack src/InterRaster -c Release -o artifacts       # 📦 .nupkg + 🐞 .snupkg (Source Link)
+dotnet nuget push artifacts/InterRaster.*.nupkg -k <API_KEY> -s https://api.nuget.org/v3/index.json
+```
+
+| 🏷️ PackageId | ⚖️ Lisans | 🖼️ İkon | 📝 Paket README |
+|---|---|---|---|
+| `InterRaster` | MIT ([LICENSE](LICENSE)) | [icon.png](src/InterRaster/Package/icon.png) | İngilizce ([Package/README.md](src/InterRaster/Package/README.md)) |
+
+---
+
 ## 📁 Proje yapısı
 
 ```
@@ -252,6 +269,9 @@ Test görsellerini yeniden üretmek için: `python3 tools/make_fixtures.py tests
 ---
 
 ## ⚖️ Not
+
+📜 Lisans: **MIT** — bkz. [LICENSE](LICENSE).
+
 
 Bu proje ImageSharp'ın **kaynak kodunu kopyalamaz**; yalnızca halka açık API tasarımını örnek alır.
 Codec'ler ilgili format spesifikasyonlarından (PNG, JFIF/ITU T.81, GIF89a, TIFF 6.0, QOI…) bağımsız olarak yazılmıştır.

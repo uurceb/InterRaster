@@ -9,8 +9,38 @@
     <RootNamespace>InterRaster</RootNamespace>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
-    <Description>A from-scratch, dependency-free image processing library inspired by SixLabors.ImageSharp.</Description>
   </PropertyGroup>
+
+  <!-- NuGet package -->
+  <PropertyGroup>
+    <PackageId>InterRaster</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>InterRaster contributors</Authors>
+    <Copyright>Copyright (c) 2026 InterRaster contributors</Copyright>
+    <Description>Dependency-free, pure C# image processing for .NET 8 and .NET 10: PNG, JPEG, GIF, TIFF, BMP, TGA, QOI and PBM codecs, plus resize, rotate, color filters, convolution, effects and quantization with a fluent Mutate/Clone API.</Description>
+    <PackageTags>image;imaging;graphics;resize;thumbnail;png;jpeg;gif;tiff;bmp;tga;qoi;pbm;codec;image-processing</PackageTags>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageProjectUrl>https://github.com/uurceb/InterRaster</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/uurceb/InterRaster</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReleaseNotes>First release.</PackageReleaseNotes>
+
+    <!-- Source Link (built into the .NET 8+ SDK) and symbols -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <Deterministic>true</Deterministic>
+    <ContinuousIntegrationBuild Condition="'$(CI)' == 'true' or '$(GITHUB_ACTIONS)' == 'true'">true</ContinuousIntegrationBuild>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="Package\README.md" Pack="true" PackagePath="\" />
+    <None Include="Package\icon.png" Pack="true" PackagePath="\" />
+    <None Include="..\..\LICENSE" Pack="true" PackagePath="\" Visible="false" />
+  </ItemGroup>
 
   <ItemGroup>
     <InternalsVisibleTo Include="InterRaster.Tests" />

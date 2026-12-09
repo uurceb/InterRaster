@@ -4,3 +4,4 @@ obj/
 .vs/
 TestResults/
 samples/InterRaster.Sample/output/
+artifacts/
