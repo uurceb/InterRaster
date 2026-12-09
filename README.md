@@ -118,6 +118,10 @@ mindmap
 🧵 Satır bazlı işlemler `Parallel.For` ile çalışır (`Configuration.MaxDegreeOfParallelism`).
 🎞️ Tüm işlemler **her kareye** uygulanır (animasyonlu GIF'i yeniden boyutlandırmak tek satır).
 
+### 🖼️ Galeri (örnek uygulamanın çıktısı)
+
+![Efekt galerisi](samples/gallery.png)
+
 ### Resize modları
 
 | Mod | 🖼️ 200×100 → 100×100 | Davranış |
