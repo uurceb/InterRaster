@@ -3,4 +3,4 @@ obj/
 *.user
 .vs/
 TestResults/
-samples/ImageSharpClone.Sample/output/
+samples/InterRaster.Sample/output/

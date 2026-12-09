@@ -1,14 +1,14 @@
-﻿// TIFF <-> PDF converter built on ImageSharpClone, with a from-scratch PDF writer/reader (no PDF library).
+﻿// TIFF <-> PDF converter built on InterRaster, with a from-scratch PDF writer/reader (no PDF library).
 //
 //   dotnet run -- tiff2pdf  input.tif  output.pdf  [--jpeg [quality]] [--dpi 300]
 //   dotnet run -- pdf2tiff  input.pdf  output.tif  [--compression lzw|deflate|packbits|none]
 //   dotnet run                       (demo: builds a 3 page TIFF, converts it to PDF and back, compares)
 using System.Diagnostics;
-using ImageSharpClone;
-using ImageSharpClone.Formats.Tiff;
-using ImageSharpClone.Metadata;
-using ImageSharpClone.PixelFormats;
-using ImageSharpClone.Processing;
+using InterRaster;
+using InterRaster.Formats.Tiff;
+using InterRaster.Metadata;
+using InterRaster.PixelFormats;
+using InterRaster.Processing;
 using TiffPdfConverter.Pdf;
 
 if (args.Length == 0)

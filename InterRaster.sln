@@ -1,0 +1,52 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{B9205130-11EC-4712-8307-BD0CAA00ED2A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterRaster", "src\InterRaster\InterRaster.csproj", "{6AF9D32B-F84A-40D1-B8C1-E449658E298B}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{5387B8D0-F2A0-453B-A818-885D67D37BDF}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterRaster.Tests", "tests\InterRaster.Tests\InterRaster.Tests.csproj", "{9FCF8438-2CDA-4985-9FD4-A2F05401E633}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "samples", "samples", "{98D80989-5DAE-4239-B8A3-9584E27A451B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "InterRaster.Sample", "samples\InterRaster.Sample\InterRaster.Sample.csproj", "{F12653CB-FAAB-420B-BA69-3B9B790BF315}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TiffPdfConverter", "samples\TiffPdfConverter\TiffPdfConverter.csproj", "{6100EAE8-A175-433E-A6F9-966E8B253B67}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6AF9D32B-F84A-40D1-B8C1-E449658E298B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6AF9D32B-F84A-40D1-B8C1-E449658E298B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6AF9D32B-F84A-40D1-B8C1-E449658E298B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6AF9D32B-F84A-40D1-B8C1-E449658E298B}.Release|Any CPU.Build.0 = Release|Any CPU
+		{9FCF8438-2CDA-4985-9FD4-A2F05401E633}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{9FCF8438-2CDA-4985-9FD4-A2F05401E633}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{9FCF8438-2CDA-4985-9FD4-A2F05401E633}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{9FCF8438-2CDA-4985-9FD4-A2F05401E633}.Release|Any CPU.Build.0 = Release|Any CPU
+		{F12653CB-FAAB-420B-BA69-3B9B790BF315}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{F12653CB-FAAB-420B-BA69-3B9B790BF315}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{F12653CB-FAAB-420B-BA69-3B9B790BF315}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{F12653CB-FAAB-420B-BA69-3B9B790BF315}.Release|Any CPU.Build.0 = Release|Any CPU
+		{6100EAE8-A175-433E-A6F9-966E8B253B67}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6100EAE8-A175-433E-A6F9-966E8B253B67}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6100EAE8-A175-433E-A6F9-966E8B253B67}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6100EAE8-A175-433E-A6F9-966E8B253B67}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{6AF9D32B-F84A-40D1-B8C1-E449658E298B} = {B9205130-11EC-4712-8307-BD0CAA00ED2A}
+		{9FCF8438-2CDA-4985-9FD4-A2F05401E633} = {5387B8D0-F2A0-453B-A818-885D67D37BDF}
+		{F12653CB-FAAB-420B-BA69-3B9B790BF315} = {98D80989-5DAE-4239-B8A3-9584E27A451B}
+		{6100EAE8-A175-433E-A6F9-966E8B253B67} = {98D80989-5DAE-4239-B8A3-9584E27A451B}
+	EndGlobalSection
+EndGlobal

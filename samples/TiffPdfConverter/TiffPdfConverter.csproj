@@ -1,7 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\ImageSharpClone\ImageSharpClone.csproj" />
+    <ProjectReference Include="..\..\src\InterRaster\InterRaster.csproj" />
   </ItemGroup>
 
   <PropertyGroup>

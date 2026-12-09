@@ -1,11 +1,11 @@
-# ImageSharpClone
+# InterRaster
 
 [SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp)'in API tasarımı incelenerek **sıfırdan** yazılmış,
 **bağımlılıksız** (yalnızca BCL; **.NET 8** ve **.NET 10** hedefler) bir .NET görüntü işleme kütüphanesi.
 
 ```csharp
-using ImageSharpClone;
-using ImageSharpClone.Processing;
+using InterRaster;
+using InterRaster.Processing;
 
 using Image image = Image.Load("foto.jpg");
 image.Mutate(x => x
@@ -169,11 +169,11 @@ img.Mutate(x => x.Filter(KnownFilterMatrices.CreateHueFilter(90) * KnownFilterMa
 img.SaveAsTiff("cikti.tif", new TiffEncoder { Compression = TiffCompression.Lzw });
 ```
 
-Daha fazlası: [`samples/ImageSharpClone.Sample/Program.cs`](samples/ImageSharpClone.Sample/Program.cs)
+Daha fazlası: [`samples/InterRaster.Sample/Program.cs`](samples/InterRaster.Sample/Program.cs)
 — tüm formatlara kaydeder ve 30 efektlik bir galeri üretir:
 
 ```bash
-dotnet run -c Release -f net10.0 --project samples/ImageSharpClone.Sample -- [girdi-resmi] [cikti-klasoru]
+dotnet run -c Release -f net10.0 --project samples/InterRaster.Sample -- [girdi-resmi] [cikti-klasoru]
 ```
 
 ---
@@ -215,7 +215,7 @@ farklı boyutlu sayfalar → sayfa başına ayrı TIFF.
 ## 📁 Proje yapısı
 
 ```
-src/ImageSharpClone/
+src/InterRaster/
 ├── Image.cs, Image.Load.cs, ImageFrame*.cs   🖼️ çekirdek tipler
 ├── Color.cs, Configuration.cs                 🎨 ⚙️
 ├── PixelFormats/                              Rgba32, Bgra32, Argb32, Rgb24, Bgr24,
@@ -224,8 +224,8 @@ src/ImageSharpClone/
 ├── Metadata/                                  çözünürlük, EXIF yönü, format metaverisi
 ├── Formats/{Png,Jpeg,Gif,Tiff,Bmp,Tga,Qoi,Pbm}/
 └── Processing/{Transforms,Filters,Convolution,Effects,Quantization,Drawing}/
-tests/ImageSharpClone.Tests/                   145 xUnit testi + referans görseller
-samples/ImageSharpClone.Sample/                demo konsol uygulaması
+tests/InterRaster.Tests/                   145 xUnit testi + referans görseller
+samples/InterRaster.Sample/                demo konsol uygulaması
 samples/TiffPdfConverter/                      TIFF ⇄ PDF (PDF yazıcı/okuyucu, CCITT)
 tools/make_fixtures.py                         Pillow ile test görselleri üretir
 ```
@@ -247,7 +247,7 @@ dotnet test        # 145 test × 2 (net8.0 + net10.0)
 # -f net8.0 / -f net10.0 ile tek hedef seçilebilir
 ```
 
-Test görsellerini yeniden üretmek için: `python3 tools/make_fixtures.py tests/ImageSharpClone.Tests/Fixtures`
+Test görsellerini yeniden üretmek için: `python3 tools/make_fixtures.py tests/InterRaster.Tests/Fixtures`
 
 ---
 

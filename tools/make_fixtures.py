@@ -2,7 +2,7 @@
 
 For every fixture `name.ext` a raw RGBA reference `name.ext.rgba` is written
 (4 bytes/pixel, row-major) together with `name.ext.size` ("W H").
-Run: python3 tools/make_fixtures.py tests/ImageSharpClone.Tests/Fixtures
+Run: python3 tools/make_fixtures.py tests/InterRaster.Tests/Fixtures
 """
 import math
 import os

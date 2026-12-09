@@ -1,10 +1,10 @@
 using System.Globalization;
 using System.IO.Compression;
 using System.Text;
-using ImageSharpClone;
-using ImageSharpClone.Formats.Jpeg;
-using ImageSharpClone.Metadata;
-using ImageSharpClone.PixelFormats;
+using InterRaster;
+using InterRaster.Formats.Jpeg;
+using InterRaster.Metadata;
+using InterRaster.PixelFormats;
 
 namespace TiffPdfConverter.Pdf;
 
@@ -190,7 +190,7 @@ public sealed class PdfImageWriter
         WriteObject(1, "<< /Type /Catalog /Pages 2 0 R >>");
         string title = options.Title is null ? string.Empty : $" /Title {PdfString(options.Title)}";
         string date = DateTime.UtcNow.ToString("yyyyMMddHHmmss", CultureInfo.InvariantCulture);
-        WriteObject(3, $"<< /Producer (ImageSharpClone TiffPdfConverter){title} /CreationDate (D:{date}Z) >>");
+        WriteObject(3, $"<< /Producer (InterRaster TiffPdfConverter){title} /CreationDate (D:{date}Z) >>");
 
         long xref = position;
         var sb = new StringBuilder();

@@ -1,7 +1,7 @@
-using ImageSharpClone;
-using ImageSharpClone.Metadata;
-using ImageSharpClone.PixelFormats;
-using ImageSharpClone.Processing;
+using InterRaster;
+using InterRaster.Metadata;
+using InterRaster.PixelFormats;
+using InterRaster.Processing;
 
 namespace TiffPdfConverter.Pdf;
 
@@ -207,7 +207,7 @@ public sealed class PdfImageExtractor
 
         if (codec is "DCTDecode" or "DCT")
         {
-            image = ImageSharpClone.Image.Load<Rgba32>(data);
+            image = InterRaster.Image.Load<Rgba32>(data);
             info = $"JPEG {image.Width}x{image.Height} {cs.Name}";
             if (cs.Components == 4)
             {
