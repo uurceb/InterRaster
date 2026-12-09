@@ -1,0 +1,5 @@
+# Normalize text files, but never touch test fixtures (binary images and exact reference data).
+* text=auto
+tests/InterRaster.Tests/Fixtures/** binary
+*.png binary
+*.pdf binary

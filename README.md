@@ -1,5 +1,8 @@
 # InterRaster
 
+[![CI](https://github.com/uurceb/InterRaster/actions/workflows/ci.yml/badge.svg)](https://github.com/uurceb/InterRaster/actions/workflows/ci.yml)
+[![NuGet](https://img.shields.io/nuget/v/InterRaster.svg)](https://www.nuget.org/packages/InterRaster)
+
 [SixLabors.ImageSharp](https://github.com/SixLabors/ImageSharp)'in API tasarımı incelenerek **sıfırdan** yazılmış,
 **bağımlılıksız** (yalnızca BCL; **.NET 8** ve **.NET 10** hedefler) bir .NET görüntü işleme kütüphanesi.
 
@@ -222,6 +225,22 @@ dotnet add package InterRaster          # net8.0 + net10.0, bağımlılık yok
 dotnet pack src/InterRaster -c Release -o artifacts       # 📦 .nupkg + 🐞 .snupkg (Source Link)
 dotnet nuget push artifacts/InterRaster.*.nupkg -k <API_KEY> -s https://api.nuget.org/v3/index.json
 ```
+
+### 🤖 GitHub Actions
+
+```mermaid
+flowchart LR
+    PR["🔀 push main / PR"] --> CI["🧪 ci.yml<br/>Ubuntu · Windows · macOS<br/>net8.0 + net10.0 build + test"] --> ART["📦 önizleme paketi<br/>(artifact)"]
+    TAG["🏷️ git tag v0.2.0"] --> REL["🚀 release.yml<br/>build · test · pack"] --> NUGET["📦 NuGet.org"]
+    REL --> GHR["📝 GitHub Release<br/>+ .nupkg/.snupkg"]
+```
+
+```bash
+git tag v0.2.0 && git push origin v0.2.0     # 🚀 sürüm = tag (v1.0.0-beta.1 → ön sürüm)
+```
+
+🔑 Tek seferlik: repo **Settings → Secrets and variables → Actions → New secret** → `NUGET_API_KEY`
+(nuget.org → API Keys, kapsam: *Push*, paket: `InterRaster`).
 
 | 🏷️ PackageId | ⚖️ Lisans | 🖼️ İkon | 📝 Paket README |
 |---|---|---|---|
