@@ -178,6 +178,40 @@ dotnet run -c Release --project samples/ImageSharpClone.Sample -- [girdi-resmi] 
 
 ---
 
+## 📄 TIFF ⇄ PDF örneği (`samples/TiffPdfConverter`)
+
+Harici PDF kütüphanesi **yok** — PDF yazıcı, okuyucu ve CCITT fax decoder sıfırdan yazıldı.
+
+```mermaid
+flowchart LR
+    T["🖼️ TIFF<br/>(çok sayfalı)"] -- "her frame = 1 sayfa" --> W["✍️ PdfImageWriter"]
+    W --> P["📄 PDF"]
+    P --> R["🔍 PdfDocument<br/>(parser)"] --> X["🧲 PdfImageExtractor<br/>sayfa başına en büyük görsel"]
+    X --> T2["🖼️ TIFF<br/>LZW / Deflate / PackBits"]
+```
+
+```bash
+cd samples/TiffPdfConverter
+dotnet run -- tiff2pdf scan.tif scan.pdf              # kayıpsız (Flate)
+dotnet run -- tiff2pdf photo.tif photo.pdf --jpeg 85  # JPEG ile küçük dosya
+dotnet run -- pdf2tiff scan.pdf scan.tif --compression lzw
+dotnet run                                            # demo: TIFF → PDF → TIFF, birebir kontrol
+```
+
+| ✍️ TIFF → PDF | 🔍 PDF → TIFF |
+|---|---|
+| 📏 sayfa boyutu = piksel ÷ DPI | 📏 DPI = piksel ÷ çizim boyutu (`cm` matrisi) |
+| 🎨 RGB / Gray otomatik | 🎨 RGB, Gray, CMYK, ICCBased, Indexed, `/Decode` |
+| ⚫⚪ siyah-beyaz → 1 bit | 🗜️ Flate (+PNG/TIFF predictor), LZW, ASCIIHex, ASCII85, RunLength |
+| 🗜️ Flate veya JPEG (DCT) | 📠 CCITT G3 (1D/2D) + G4, 📷 JPEG |
+| 👻 alfa → `/SMask` | 👻 `/SMask` → alfa, `/ImageMask`, `/Rotate` |
+| | 📦 PDF 1.5 object stream + xref stream |
+
+⚠️ Sınırlar: metin/vektör sayfalar **render edilmez** (atlanır + uyarı) · JPX (JPEG 2000), JBIG2, şifreli PDF yok ·
+farklı boyutlu sayfalar → sayfa başına ayrı TIFF.
+
+---
+
 ## 📁 Proje yapısı
 
 ```
@@ -190,8 +224,9 @@ src/ImageSharpClone/
 ├── Metadata/                                  çözünürlük, EXIF yönü, format metaverisi
 ├── Formats/{Png,Jpeg,Gif,Tiff,Bmp,Tga,Qoi,Pbm}/
 └── Processing/{Transforms,Filters,Convolution,Effects,Quantization,Drawing}/
-tests/ImageSharpClone.Tests/                   134 xUnit testi + referans görseller
+tests/ImageSharpClone.Tests/                   145 xUnit testi + referans görseller
 samples/ImageSharpClone.Sample/                demo konsol uygulaması
+samples/TiffPdfConverter/                      TIFF ⇄ PDF (PDF yazıcı/okuyucu, CCITT)
 tools/make_fixtures.py                         Pillow ile test görselleri üretir
 ```
 
@@ -208,7 +243,7 @@ flowchart LR
 ```
 
 ```bash
-dotnet test        # 134 test
+dotnet test        # 145 test
 ```
 
 Test görsellerini yeniden üretmek için: `python3 tools/make_fixtures.py tests/ImageSharpClone.Tests/Fixtures`
